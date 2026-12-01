@@ -1,0 +1,16 @@
+services:
+  banco:
+    image: postgres:16
+    container_name: academico-db
+    environment:
+      POSTGRES_USER: academico
+      POSTGRES_PASSWORD: academico
+      POSTGRES_DB: academico
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+      - ./banco/criar_tabelas.sql:/docker-entrypoint-initdb.d/01_criar_tabelas.sql
+
+volumes:
+  dados_postgres:
